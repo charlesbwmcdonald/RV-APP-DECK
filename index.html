@@ -1,1492 +1,316 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Camp View — Investor Pitch Deck (HTML Slideshow)</title>
-  <style>
-    :root{
-      --bg0:#070A12;
-      --bg1:#0B1021;
-      --card:#0E1630cc;
-      --card2:#0C1228cc;
-      --stroke:#26335a;
-      --text:#EAF0FF;
-      --muted:#A7B4D6;
-      --muted2:#7F8DB3;
-      --accent:#FFB020;
-      --accent2:#6AE4FF;
-      --good:#5CFF9A;
-      --warn:#FF4D6D;
-      --shadow: 0 18px 60px rgba(0,0,0,.55);
-      --radius: 22px;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
-    }
+<meta charset="UTF-8" />
+<title>Camp View – Investor Deck</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    * { box-sizing: border-box; }
-    html, body { height:100%; }
-    body{
-      margin:0;
-      font-family: var(--sans);
-      background: radial-gradient(1200px 800px at 20% 15%, rgba(106,228,255,.18), transparent 55%),
-                  radial-gradient(1000px 700px at 85% 30%, rgba(255,176,32,.16), transparent 55%),
-                  linear-gradient(180deg, var(--bg0), var(--bg1));
-      color: var(--text);
-      overflow:hidden;
-    }
+<style>
+:root {
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #f59e0b;
+  --accent2: #38bdf8;
+  --border: #1e293b;
+}
 
-    /* Subtle moving grid */
-    .grid {
-      position:fixed; inset:0;
-      background-image:
-        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
-      background-size: 80px 80px;
-      mask-image: radial-gradient(circle at 50% 30%, rgba(0,0,0,1), rgba(0,0,0,.2) 60%, rgba(0,0,0,0) 78%);
-      opacity:.25;
-      transform: translate3d(0,0,0);
-      animation: gridMove 16s linear infinite;
-      pointer-events:none;
-    }
-    @keyframes gridMove {
-      from { background-position: 0 0, 0 0; }
-      to   { background-position: 80px 80px, 80px 80px; }
-    }
+* { box-sizing: border-box; }
 
-    /* Floating particles */
-    canvas#fx {
-      position:fixed; inset:0;
-      pointer-events:none;
-      opacity:.9;
-    }
+html, body {
+  margin: 0;
+  height: 100%;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
 
-    .app{
-      position:relative;
-      width:100%;
-      height:100%;
-      display:flex;
-      flex-direction:column;
-    }
+.deck {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
 
-    /* Top bar */
-    .topbar{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding: 14px 18px;
-      gap: 14px;
-    }
-    .brand{
-      display:flex;
-      align-items:center;
-      gap:12px;
-      min-width: 260px;
-    }
-    .logo{
-      width:34px;height:34px;border-radius:12px;
-      background: radial-gradient(circle at 30% 25%, rgba(255,176,32,.9), rgba(255,176,32,.12) 55%, rgba(106,228,255,.15) 100%),
-                  linear-gradient(135deg, rgba(255,176,32,.25), rgba(106,228,255,.18));
-      border:1px solid rgba(255,255,255,.14);
-      box-shadow: 0 10px 30px rgba(0,0,0,.35);
-      position:relative;
-      overflow:hidden;
-    }
-    .logo:after{
-      content:"";
-      position:absolute; inset:-40%;
-      background: conic-gradient(from 0deg, transparent, rgba(255,176,32,.25), transparent, rgba(106,228,255,.18), transparent);
-      animation: spin 7s linear infinite;
-      filter: blur(2px);
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+header {
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
 
-    .brand h1{
-      font-size:14px;
-      margin:0;
-      letter-spacing:.12em;
-      text-transform:uppercase;
-      color: var(--muted);
-    }
-    .brand .sub{
-      font-size:12px;
-      color: var(--muted2);
-      margin-top:2px;
-    }
+header strong {
+  letter-spacing: .08em;
+  font-size: 12px;
+  color: var(--muted);
+}
 
-    .controls{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      flex-wrap:wrap;
-      justify-content:flex-end;
-    }
-    .pill{
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding:10px 12px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(10,16,34,.55);
-      box-shadow: 0 12px 40px rgba(0,0,0,.35);
-      backdrop-filter: blur(10px);
-    }
+.progress {
+  height: 4px;
+  background: var(--border);
+  width: 200px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  width: 0%;
+  transition: width .3s;
+}
 
-    .btn{
-      appearance:none;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(14,22,48,.5);
-      color: var(--text);
-      padding:10px 12px;
-      border-radius:14px;
-      cursor:pointer;
-      transition: transform .12s ease, border-color .12s ease, background .12s ease;
-      font-weight:600;
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      user-select:none;
-    }
-    .btn:hover{ transform: translateY(-1px); border-color: rgba(255,176,32,.35); background: rgba(14,22,48,.72); }
-    .btn:active{ transform: translateY(0px) scale(.99); }
-    .btn.primary{ border-color: rgba(255,176,32,.35); background: linear-gradient(135deg, rgba(255,176,32,.18), rgba(106,228,255,.08)); }
-    .btn .k{ font-family: var(--mono); font-size: 11px; color: var(--muted2); }
+.slides {
+  flex: 1;
+  position: relative;
+}
 
-    .progressWrap{
-      width:min(520px, 38vw);
-      height:12px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(14,22,48,.25);
-      overflow:hidden;
-    }
-    .progress{
-      height:100%;
-      width:0%;
-      background: linear-gradient(90deg, rgba(255,176,32,.95), rgba(106,228,255,.85));
-      box-shadow: 0 0 20px rgba(255,176,32,.25);
-      transition: width .35s ease;
-    }
+.slide {
+  position: absolute;
+  inset: 0;
+  padding: 60px 80px;
+  display: none;
+}
+.slide.active {
+  display: block;
+}
 
-    /* Stage */
-    .stage{
-      position:relative;
-      flex:1;
-      padding: 18px 18px 76px;
-      display:flex;
-      align-items:stretch;
-      justify-content:center;
-    }
-    .deck{
-      width:min(1260px, 96vw);
-      height:100%;
-      position:relative;
-    }
+h1 { font-size: 48px; margin-bottom: 16px; }
+h2 { font-size: 36px; margin-bottom: 16px; }
+p { font-size: 18px; color: var(--muted); max-width: 820px; }
 
-    /* Slide base */
-    .slide{
-      position:absolute;
-      inset:0;
-      padding: 34px 36px;
-      border-radius: var(--radius);
-      border:1px solid rgba(255,255,255,.12);
-      background: linear-gradient(180deg, rgba(14,22,48,.62), rgba(10,16,34,.35));
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(14px);
-      opacity:0;
-      transform: translateX(26px) scale(.985);
-      pointer-events:none;
-      transition: opacity .35s ease, transform .35s ease;
-      overflow:hidden;
-    }
-    .slide.active{
-      opacity:1;
-      transform: translateX(0px) scale(1);
-      pointer-events:auto;
-    }
+ul { list-style: none; padding: 0; }
+li { margin: 14px 0; font-size: 18px; }
 
-    /* Slide inner layout */
-    .metaRow{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      gap:18px;
-      margin-bottom: 18px;
-    }
-    .tag{
-      display:inline-flex;
-      align-items:center;
-      gap:10px;
-      padding: 9px 12px;
-      border-radius:999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(12,18,40,.52);
-      color: var(--muted);
-      font-size: 12px;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
-    .tag b{
-      color: var(--text);
-      letter-spacing:.12em;
-      font-weight:800;
-    }
-    .counter{
-      font-family: var(--mono);
-      font-size:12px;
-      color: var(--muted2);
-      padding: 9px 12px;
-      border-radius: 999px;
-      border:1px solid rgba(255,255,255,.12);
-      background: rgba(12,18,40,.35);
-    }
+.icon {
+  width: 56px;
+  height: 56px;
+  stroke: var(--accent);
+  stroke-width: 1.6;
+  fill: none;
+  margin-bottom: 18px;
+}
 
-    h2{
-      margin: 0 0 8px 0;
-      font-size: 44px;
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-    }
-    .subtitle{
-      margin:0 0 18px 0;
-      color: var(--muted);
-      font-size: 18px;
-      line-height: 1.45;
-      max-width: 70ch;
-    }
-    .grid2{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr;
-      gap: 18px;
-      height: calc(100% - 94px);
-    }
-    .grid1{
-      display:grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      height: calc(100% - 94px);
-    }
+.footer {
+  position: absolute;
+  bottom: 24px;
+  left: 80px;
+  font-size: 14px;
+  color: var(--muted);
+}
 
-    .card{
-      border-radius: 18px;
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(10,16,34,.45);
-      padding: 18px 18px;
-      box-shadow: 0 10px 35px rgba(0,0,0,.35);
-      position:relative;
-      overflow:hidden;
-    }
-    .card:before{
-      content:"";
-      position:absolute; inset:-1px;
-      background: radial-gradient(900px 240px at 10% 0%, rgba(255,176,32,.12), transparent 55%),
-                  radial-gradient(700px 260px at 80% 30%, rgba(106,228,255,.10), transparent 60%);
-      pointer-events:none;
-    }
-    .card > *{ position:relative; z-index:1; }
+/* ---------- PRESENTER MODE ---------- */
+.presenter {
+  position: fixed;
+  inset: 0;
+  background: #020617;
+  display: none;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  padding: 20px;
+  z-index: 999;
+}
 
-    .kpiRow{
-      display:grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .kpi{
-      border-radius: 16px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(12,18,40,.42);
-      padding: 14px 14px;
-    }
-    .kpi .big{
-      font-size: 22px;
-      font-weight: 900;
-      letter-spacing:-.02em;
-    }
-    .kpi .small{
-      margin-top: 6px;
-      font-size: 12px;
-      color: var(--muted2);
-      line-height: 1.35;
-    }
+.presenter.active {
+  display: grid;
+}
 
-    ul{
-      margin: 10px 0 0 0;
-      padding-left: 18px;
-      color: var(--text);
-    }
-    li{
-      margin: 10px 0;
-      line-height: 1.35;
-      color: var(--text);
-    }
-    .muted{ color: var(--muted); }
-    .fine{ color: var(--muted2); font-size: 12px; line-height:1.35; }
-    .accent{ color: var(--accent); }
-    .accent2{ color: var(--accent2); }
+.presenter .panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  padding: 20px;
+  overflow: auto;
+}
 
-    .quote{
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted);
-      border-left: 3px solid rgba(255,176,32,.55);
-      padding-left: 12px;
-      margin-top: 10px;
-    }
+.presenter h4 {
+  margin-top: 0;
+  color: var(--accent);
+  font-size: 14px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
 
-    /* Revenue math visual */
-    .math{
-      display:grid;
-      grid-template-columns: 1fr 1fr;
-      gap:14px;
-      margin-top: 8px;
-    }
-    .mathBox{
-      border-radius: 16px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(12,18,40,.45);
-      padding: 14px;
-    }
-    .mathBox .hdr{
-      font-size: 12px;
-      color: var(--muted2);
-      text-transform:uppercase;
-      letter-spacing:.12em;
-      margin-bottom: 8px;
-    }
-    .mathBox .val{
-      font-size: 26px;
-      font-weight: 900;
-      letter-spacing: -.02em;
-    }
-    .mathBox .eq{
-      margin-top: 8px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--muted);
-      background: rgba(0,0,0,.22);
-      border: 1px solid rgba(255,255,255,.08);
-      padding: 10px 10px;
-      border-radius: 12px;
-      overflow:auto;
-      white-space: nowrap;
-    }
-
-    /* Bottom nav hint */
-    .bottombar{
-      position:fixed;
-      left:0; right:0; bottom:0;
-      padding: 14px 18px;
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap: 12px;
-      pointer-events:none;
-    }
-    .hint{
-      pointer-events:none;
-      display:flex;
-      align-items:center;
-      gap:10px;
-      padding: 10px 12px;
-      border-radius: 999px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(10,16,34,.45);
-      color: var(--muted);
-      font-size: 12px;
-      backdrop-filter: blur(10px);
-    }
-    .hint .key{
-      font-family: var(--mono);
-      font-size: 11px;
-      padding: 6px 8px;
-      border-radius: 10px;
-      border:1px solid rgba(255,255,255,.10);
-      background: rgba(12,18,40,.45);
-      color: var(--text);
-    }
-
-    /* Responsive */
-    @media (max-width: 980px){
-      h2{ font-size: 34px; }
-      .grid2{ grid-template-columns: 1fr; height:auto; }
-      .slide{ padding: 26px 22px; }
-      .progressWrap{ width:min(340px, 42vw); }
-      .kpiRow{ grid-template-columns: 1fr; }
-    }
-
-    /* Reduced motion */
-    @media (prefers-reduced-motion: reduce){
-      .grid{ animation:none; }
-      .logo:after{ animation:none; }
-      .slide{ transition:none; }
-    }
-  </style>
+.notes {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+</style>
 </head>
+
 <body>
-  <div class="grid"></div>
-  <canvas id="fx"></canvas>
+<div class="deck">
+  <header>
+    <strong>CAMP VIEW · INVESTOR DECK</strong>
+    <div class="progress"><span id="bar"></span></div>
+  </header>
 
-  <div class="app">
-    <div class="topbar">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
-        <div>
-          <h1>Camp View</h1>
-          <div class="sub">Enterprise investor deck • $3,000,000 raise</div>
-        </div>
-      </div>
+  <div class="slides">
 
-      <div class="controls">
-        <div class="pill">
-          <button class="btn" id="prevBtn" title="Previous (←)">
-            ◀ <span>Prev</span> <span class="k">←</span>
-          </button>
-          <button class="btn primary" id="nextBtn" title="Next (→)">
-            <span>Next</span> <span class="k">→</span> ▶
-          </button>
-        </div>
+    <!-- SLIDE 1 -->
+    <section class="slide active" data-notes="Open with category fragmentation and why this is an infrastructure play.">
+      <!-- Tent Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 21h18M12 3l7 12H5z"/>
+      </svg>
+      <h1>Camp View</h1>
+      <p>The unified participation platform for outdoor travelers, brands, and events.</p>
+      <div class="footer">$3M Capital Raise</div>
+    </section>
 
-        <div class="pill">
-          <div class="progressWrap" aria-label="Deck progress">
-            <div class="progress" id="progress"></div>
-          </div>
-          <button class="btn" id="overviewBtn" title="Toggle Overview (O)">
-            ◻︎ <span>Overview</span> <span class="k">O</span>
-          </button>
-        </div>
-      </div>
-    </div>
+    <!-- SLIDE 2 -->
+    <section class="slide" data-notes="Explain how discovery is fragmented across social, forums, and legacy orgs.">
+      <!-- Map Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M12 21s7-7 7-11a7 7 0 1 0-14 0c0 4 7 11 7 11z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <h2>The Problem</h2>
+      <ul>
+        <li>Outdoor travelers scattered across platforms</li>
+        <li>No shared digital home</li>
+        <li>Discovery buried in noise</li>
+        <li>Younger campers underserved</li>
+      </ul>
+    </section>
 
-    <div class="stage">
-      <div class="deck" id="deck">
+    <!-- SLIDE 3 -->
+    <section class="slide" data-notes="Stress inclusivity across all camping styles.">
+      <!-- RV Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <rect x="2" y="7" width="20" height="8" rx="2"/>
+        <circle cx="7" cy="17" r="2"/>
+        <circle cx="17" cy="17" r="2"/>
+      </svg>
+      <h2>No Shared Digital Home</h2>
+      <ul>
+        <li>Class A motorhomes → car-top tents</li>
+        <li>Van life, equine, first-time renters</li>
+        <li>No cross-lifestyle community layer</li>
+      </ul>
+    </section>
 
-        <!-- 1 -->
-        <section class="slide active" data-title="Title">
-          <div class="metaRow">
-            <div class="tag"><b>1</b> • Title</div>
-            <div class="counter" id="counter">1 / 25</div>
-          </div>
-          <h2>Camp View</h2>
-          <p class="subtitle">
-            The connected platform for outdoor travelers — building the <span class="accent">participation economy</span>
-            that unifies community, discovery, monetization, and real-world events.
-          </p>
+    <!-- SLIDE 4 -->
+    <section class="slide" data-notes="Shift from impressions to participation.">
+      <!-- Brand / Promo Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 7h18M5 7v10l4-3 4 3 4-3 2 2V7"/>
+      </svg>
+      <h2>The Insight</h2>
+      <ul>
+        <li>Attention is cheap</li>
+        <li>Participation is valuable</li>
+        <li>Brands pay for real engagement</li>
+      </ul>
+    </section>
 
-          <div class="grid2">
-            <div class="card">
-              <div class="kpiRow">
-                <div class="kpi">
-                  <div class="big">$3,000,000</div>
-                  <div class="small">Capital raise to ship platform, monetization engine, and rally/event layer.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">$500–$2,500</div>
-                  <div class="small">Aggregated brand promos (in-game items, banners, challenges).</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Rallies + Events</div>
-                  <div class="small">Brand-connected physical activations tied to verified participation.</div>
-                </div>
-              </div>
+    <!-- SLIDE 5 -->
+    <section class="slide" data-notes="Explain gamification as infrastructure, not a game.">
+      <!-- Event Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 8h18M6 8v10M18 8v10"/>
+        <circle cx="12" cy="14" r="3"/>
+      </svg>
+      <h2>Gamification Engine</h2>
+      <ul>
+        <li>Opt-in, non-invasive</li>
+        <li>Drives repeat participation</li>
+        <li>Unlocks monetization moments</li>
+      </ul>
+    </section>
 
-              <div class="quote">
-                “We can’t position this as RV-only — the moment we do, we turn off most of the audience.
-                We need to show what this is, what markets we attract, and a revenue model.”
-              </div>
-            </div>
+    <!-- SLIDE 6 -->
+    <section class="slide" data-notes="Call out aggregated $500–$2,500 promos.">
+      <!-- Revenue Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M4 20h16M6 16h12M8 12h8M10 8h4"/>
+      </svg>
+      <h2>Monetization</h2>
+      <ul>
+        <li>In-app promos ($500–$2,500)</li>
+        <li>Brand-connected rallies & events</li>
+        <li>Aggregated, repeatable spend</li>
+      </ul>
+    </section>
 
-            <div class="card">
-              <div class="fine">
-                <b>Deck navigation</b><br/>
-                • Use <span class="accent">←</span> / <span class="accent">→</span> keys<br/>
-                • Press <span class="accent">O</span> for Overview grid<br/>
-                • Press <span class="accent">F</span> for Fullscreen<br/><br/>
-                <b>Investor framing</b><br/>
-                • Structural gap → infrastructure thesis<br/>
-                • Monetize participation (opt-in) vs. attention (interruptive)<br/>
-                • Event + verification loop → defensible data + brand value
-              </div>
-            </div>
-          </div>
-        </section>
+    <!-- SLIDE 7 -->
+    <section class="slide" data-notes="Walk through revenue assumptions calmly.">
+      <!-- Growth Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M3 17l6-6 4 4 7-7"/>
+      </svg>
+      <h2>Revenue Math</h2>
+      <ul>
+        <li>400 promos × $1,250 = $500K/month</li>
+        <li>Events = $100–200K/month</li>
+        <li>$7–8M ARR potential</li>
+      </ul>
+    </section>
 
-        <!-- 2 -->
-        <section class="slide" data-title="Problem">
-          <div class="metaRow">
-            <div class="tag"><b>2</b> • The Problem</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Outdoor travelers are scattered and underserved</h2>
-          <p class="subtitle">
-            The audience is fragmented across dozens of disconnected platforms — none designed to serve the full spectrum
-            of camping lifestyles or create durable engagement.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Communities spread across social groups, forums, niche apps, influencer channels, and legacy orgs</li>
-                <li>No shared system for discovery, trusted learning, and real-world experience sharing</li>
-                <li>Younger and non-traditional campers are underserved and disengaged</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Investor takeaway</b><br/>
-                Fragmentation is not a “feature gap” — it’s a missing <span class="accent">engagement backbone</span>.
-                Whoever consolidates participation gains durable distribution and monetization.
-              </div>
-            </div>
-          </div>
-        </section>
+    <!-- SLIDE 8 -->
+    <section class="slide" data-notes="Close with why this wins long-term.">
+      <!-- Check Icon -->
+      <svg class="icon" viewBox="0 0 24 24">
+        <path d="M5 13l4 4L19 7"/>
+      </svg>
+      <h2>Why We Win</h2>
+      <ul>
+        <li>Category-agnostic positioning</li>
+        <li>Participation-based monetization</li>
+        <li>Real-world trust via events</li>
+      </ul>
+    </section>
 
-        <!-- 3 -->
-        <section class="slide" data-title="Gap">
-          <div class="metaRow">
-            <div class="tag"><b>3</b> • The Gap</div>
-            <div class="counter"></div>
-          </div>
-          <h2>No shared digital home across camping lifestyles</h2>
-          <p class="subtitle">
-            From 45’ Class A motorhomes to car-top tents and horse trailers — there is no unified place to connect,
-            learn, and share real-world experiences.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Existing organizations support the lifestyle — not the conversation</li>
-                <li>Knowledge and recommendations are buried in noise and algorithms</li>
-                <li>Cross-lifestyle discovery is broken (campground info, safety, gear, routes)</li>
-              </ul>
-              <div class="quote">
-                “If we call it RV-only, we turn off three quarters of the audience — equine, outdoor, and beyond.”
-              </div>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Design principle</b><br/>
-                Camp View is intentionally <span class="accent">lifestyle-agnostic</span>:
-                RV, tent, overland, equine, first-time renters — one ecosystem.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 4 -->
-        <section class="slide" data-title="Opportunity">
-          <div class="metaRow">
-            <div class="tag"><b>4</b> • Market Opportunity</div>
-            <div class="counter"></div>
-          </div>
-          <h2>A large category with no dominant engagement platform</h2>
-          <p class="subtitle">
-            Outdoor participation is high, brand loyalty is strong, and spending is seasonal — but digital infrastructure is fragmented.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>High-intent consumers: trips, gear, repairs, rentals, campgrounds, upgrades</li>
-                <li>Strong repeat purchase behavior and community influence</li>
-                <li>Brands already spend — but current digital options lack proof and trust</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="kpiRow">
-                <div class="kpi">
-                  <div class="big">Fragmented</div>
-                  <div class="small">No single platform owns community + discovery + events.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Seasonal</div>
-                  <div class="small">Natural spikes: launches, travel seasons, events.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Monetizable</div>
-                  <div class="small">Participation creates premium, non-invasive inventory.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 5 -->
-        <section class="slide" data-title="Solution">
-          <div class="metaRow">
-            <div class="tag"><b>5</b> • The Solution</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Camp View unifies community, discovery, and participation</h2>
-          <p class="subtitle">
-            A single platform designed for real-world outdoor participation — not passive scrolling.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Inclusive across lifestyles (not “RV-only”)</li>
-                <li>Community-first structures (campgrounds, clubs)</li>
-                <li>Modern discovery: places, safety, peer insights, verified experiences</li>
-                <li>Opt-in participation engine (challenges, rewards, events)</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Investor translation</b><br/>
-                Camp View is <span class="accent">category infrastructure</span>: it consolidates attention into participation,
-                then monetizes participation through scalable brand products and rally/event activations.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 6 -->
-        <section class="slide" data-title="Pillars">
-          <div class="metaRow">
-            <div class="tag"><b>6</b> • Platform Pillars</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Three pillars, one integrated stack</h2>
-          <p class="subtitle">Each pillar reinforces the others — defensibility comes from integration.</p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li><b>Social Connection:</b> campgrounds, clubs, trusted peer exchange</li>
-                <li><b>Gamified Participation:</b> challenges, progress, rewards, non-invasive engagement</li>
-                <li><b>Real-World Integration:</b> Camp View rallies + partner events + activations</li>
-              </ul>
-              <div class="quote">
-                “We have to get creative — interactive ads — not banners.”
-              </div>
-            </div>
-            <div class="card">
-              <div class="kpiRow">
-                <div class="kpi">
-                  <div class="big">Connection</div>
-                  <div class="small">Community identity + belonging.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Participation</div>
-                  <div class="small">Voluntary, measurable engagement.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Activation</div>
-                  <div class="small">Events + verification loop.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 7 -->
-        <section class="slide" data-title="Why Now">
-          <div class="metaRow">
-            <div class="tag"><b>7</b> • Why Now</div>
-            <div class="counter"></div>
-          </div>
-          <h2>The category is ready for consolidation</h2>
-          <p class="subtitle">
-            Outdoor culture is expanding across demographics — and brands need a trusted engagement channel beyond commoditized ads.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>New entrants need guidance, safety, and community</li>
-                <li>Events and experiential marketing are strong in this category</li>
-                <li>Brands are increasingly skeptical of passive digital inventory</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Timing risk</b><br/>
-                Competitors with meaningful traction validate demand; the window is to ship a differentiated engagement/monetization model.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 8 -->
-        <section class="slide" data-title="Competition">
-          <div class="metaRow">
-            <div class="tag"><b>8</b> • Competitive Landscape</div>
-            <div class="counter"></div>
-          </div>
-          <h2>No incumbent combines social + participation + events</h2>
-          <p class="subtitle">
-            Existing options are either generic social, legacy membership, or narrow tools — none unify engagement and monetization.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li><b>Social platforms:</b> noisy, generic, algorithm-driven</li>
-                <li><b>Legacy orgs:</b> static, slow digital engagement, aging demographics</li>
-                <li><b>Point solutions:</b> fragmented, single-purpose, low retention</li>
-              </ul>
-              <div class="quote">
-                “We need a result — not just happy talk. We need the deck and the demo.”
-              </div>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Our edge</b><br/>
-                Camp View’s advantage is not a feed. It’s a <span class="accent">participation economy</span>
-                tied to real-world activations and rally/event loops.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 9 -->
-        <section class="slide" data-title="Gamification">
-          <div class="metaRow">
-            <div class="tag"><b>9</b> • Gamification</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Gamification is a retention and monetization lever</h2>
-          <p class="subtitle">
-            This is not “a game pitch.” It’s a mechanism that creates repeat engagement, measurable actions, and non-invasive revenue surfaces.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Drives daily return behavior</li>
-                <li>Creates natural moments for promotions</li>
-                <li>Incentivizes constructive community participation</li>
-                <li>Connects digital engagement to real-world activity</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Investor translation</b><br/>
-                Participation converts attention into measurable action, which creates premium inventory without relying on interruptive advertising.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 10 -->
-        <section class="slide" data-title="Participation Engine">
-          <div class="metaRow">
-            <div class="tag"><b>10</b> • Camp View + Participation Engine</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Participation unlocks scalable monetization</h2>
-          <p class="subtitle">
-            In-app challenges, quests, and interactive units create high-density engagement where brands can sponsor outcomes.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Branded in-game items and cosmetic promos</li>
-                <li>Sponsored challenges and quests</li>
-                <li>Interactive quizzes/surveys (engagement-first research)</li>
-                <li>Event-tied challenges and rewards</li>
-              </ul>
-              <div class="quote">
-                “Interactive ads — integrate game style, quizzes, actionable things — make people engage.”
-              </div>
-            </div>
-            <div class="card">
-              <div class="kpiRow">
-                <div class="kpi">
-                  <div class="big">Opt-in</div>
-                  <div class="small">Users choose to participate.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Measurable</div>
-                  <div class="small">Completion and redemption metrics.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Scalable</div>
-                  <div class="small">Repeatable promo SKUs.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 11 -->
-        <section class="slide" data-title="Monetization Philosophy">
-          <div class="metaRow">
-            <div class="tag"><b>11</b> • Monetization Philosophy</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Monetize participation at multiple price points</h2>
-          <p class="subtitle">
-            Camp View aligns with how outdoor brands actually buy — frequent, tangible activations rather than pure CPM inventory.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Not dependent on a handful of massive enterprise contracts</li>
-                <li>Aggregated promo revenue: many brands, repeatable buys</li>
-                <li>Premium layer: rallies + events with high-signal physical engagement</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Enterprise-friendly</b><br/>
-                The model supports both mid-market and national brands: low-friction promo SKUs plus premium event sponsorships.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 12 -->
-        <section class="slide" data-title="Monetization Stack">
-          <div class="metaRow">
-            <div class="tag"><b>12</b> • Monetization Stack</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Three complementary revenue layers</h2>
-          <p class="subtitle">Each layer compounds the platform’s engagement and brand value.</p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li><b>In-App Promos & Interactive Units</b> (volume engine)</li>
-                <li><b>Brand-Connected Rallies & Events</b> (premium engagement)</li>
-                <li><b>Selective Platform Sponsorships</b> (strategic partners)</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="kpiRow">
-                <div class="kpi">
-                  <div class="big">$500–$2,500</div>
-                  <div class="small">Promo SKU price range.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">High-signal</div>
-                  <div class="small">Events produce verified engagement.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Recurring</div>
-                  <div class="small">Repeat buys, seasonal cadence.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 13 -->
-        <section class="slide" data-title="In-App Monetization">
-          <div class="metaRow">
-            <div class="tag"><b>13</b> • In-App Monetization</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Aggregated micro-campaigns: $500–$2,500 promos</h2>
-          <p class="subtitle">
-            Most outdoor brands spend in smaller chunks. Camp View captures that spend through repeatable promo inventory tied to participation.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>In-game item promos (cosmetics, gear, upgrades)</li>
-                <li>Sponsored challenges and quests</li>
-                <li>Event banners and limited-time placements</li>
-                <li>Interactive survey/quizzes (engagement-first research)</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Why it scales</b><br/>
-                This is aggregated revenue: hundreds of promos/month across many brands — lower dependency and faster sales cycles.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 14 -->
-        <section class="slide" data-title="Brand Value">
-          <div class="metaRow">
-            <div class="tag"><b>14</b> • Why Brands Buy This</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Low risk, measurable engagement, brand-safe</h2>
-          <p class="subtitle">Brands get action-based outcomes rather than passive impressions.</p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Participation metrics: completions, time in experience, redemptions</li>
-                <li>Contextual relevance: right audience, right moment</li>
-                <li>Non-invasive engagement: opt-in experiences</li>
-                <li>Brand-safe environment through moderation design</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="quote">
-                “It can’t be: ‘you should put a banner ad out’ — that’s lame and boring, and they’ll never do it.”
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 15 -->
-        <section class="slide" data-title="In-Game Items">
-          <div class="metaRow">
-            <div class="tag"><b>15</b> • In-Game Items & Promos</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Monetize without eroding user trust</h2>
-          <p class="subtitle">
-            In-game monetization is designed to be additive, opt-in, and brand-friendly — not pay-to-win and not intrusive.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>No forced ads; no interruptive loops</li>
-                <li>Promos tied to participation (quests, events, check-ins)</li>
-                <li>Cosmetic and utility items designed to preserve fairness</li>
-                <li>Seasonal and event-driven placement scarcity</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Governance</b><br/>
-                Guardrails: user experience first, brand-safe placements, transparent reward mechanics.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 16 -->
-        <section class="slide" data-title="Rallies & Events">
-          <div class="metaRow">
-            <div class="tag"><b>16</b> • Brand-Connected Rallies & Events</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Rallies and events create premium engagement</h2>
-          <p class="subtitle">
-            Camp View hosts and connects rallies and events to the platform — turning physical attendance into measurable participation.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Camp View-hosted rallies (regional clusters)</li>
-                <li>Campground and partner events</li>
-                <li>Brand activations + on-site challenges</li>
-                <li>Digital + physical engagement loop (pre, during, post)</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="kpiRow">
-                <div class="kpi">
-                  <div class="big">Verified</div>
-                  <div class="small">Attendance and participation signals.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">High trust</div>
-                  <div class="small">Brand-safe environment.</div>
-                </div>
-                <div class="kpi">
-                  <div class="big">Long-tail</div>
-                  <div class="small">Engagement persists after events.</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 17 -->
-        <section class="slide" data-title="Events Matter">
-          <div class="metaRow">
-            <div class="tag"><b>17</b> • Why Events Matter</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Events generate the strongest engagement signal</h2>
-          <p class="subtitle">Physical participation is the hardest metric to fake — and the most valuable to brands.</p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Verified attendance + dwell time</li>
-                <li>Natural conversion moments (retail, demos, bookings)</li>
-                <li>Community bonding increases retention</li>
-                <li>Events produce content + discovery loops in-app</li>
-              </ul>
-              <div class="quote">
-                “We need compelling reasons for brands to pay — beyond banners — with measurable outcomes.”
-              </div>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Premium sponsorship layer</b><br/>
-                Rallies create high-value sponsorship packages while also accelerating user growth and retention.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 18 -->
-        <section class="slide" data-title="Scale">
-          <div class="metaRow">
-            <div class="tag"><b>18</b> • Monetization at Scale</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Designed for volume and repeatability</h2>
-          <p class="subtitle">
-            Growth is driven by many repeatable buys, seasonal cadence, and geographic expansion — not one-off enterprise wins.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Hundreds of promos/month across many brands</li>
-                <li>Seasonal and launch-driven spikes</li>
-                <li>Regional clustering (events amplify adoption)</li>
-                <li>Recurring demand as user base compounds</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Investor framing</b><br/>
-                This is an aggregated revenue engine with a premium event layer — resilient and scalable.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 19 -->
-        <section class="slide" data-title="Revenue Math">
-          <div class="metaRow">
-            <div class="tag"><b>19</b> • Revenue Model</div>
-            <div class="counter"></div>
-          </div>
-          <h2>One-slide revenue math view</h2>
-          <p class="subtitle">Illustrative blended monthly revenue model (directional; scales with inventory + adoption).</p>
-
-          <div class="grid2">
-            <div class="card">
-              <div class="math">
-                <div class="mathBox">
-                  <div class="hdr">In-app promos</div>
-                  <div class="val">$500,000 / mo</div>
-                  <div class="eq">400 promos × $1,250 avg = $500,000</div>
-                </div>
-                <div class="mathBox">
-                  <div class="hdr">Rallies & events</div>
-                  <div class="val">$100K–$200K / mo</div>
-                  <div class="eq">2–4 / month × $25K–$75K sponsorship mix</div>
-                </div>
-                <div class="mathBox">
-                  <div class="hdr">Platform sponsorships</div>
-                  <div class="val">Upside</div>
-                  <div class="eq">Selective partners; not required for base case</div>
-                </div>
-                <div class="mathBox">
-                  <div class="hdr">Blended run rate</div>
-                  <div class="val">$600K–$700K / mo</div>
-                  <div class="eq">$7.2M–$8.4M ARR potential at scale</div>
-                </div>
-              </div>
-
-              <div class="quote">
-                “We have to show what this is, what markets we’re attracting, and a model that shows we can revenue.”
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="fine">
-                <b>Why this is credible</b><br/>
-                • Matches how outdoor brands buy (chunks, seasonal, activations)<br/>
-                • Aggregated revenue reduces single-buyer dependency<br/>
-                • Events add premium, high-signal monetization<br/><br/>
-                <b>What investors underwrite</b><br/>
-                Platform + inventory + sales motion + repeat rate + geography expansion.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 20 -->
-        <section class="slide" data-title="Durability">
-          <div class="metaRow">
-            <div class="tag"><b>20</b> • Model Durability</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Durable, capital-efficient, resilient</h2>
-          <p class="subtitle">
-            The model avoids dependence on high CPMs or a handful of enterprise advertisers.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Short sales cycle for promo SKUs</li>
-                <li>Diversified advertiser base</li>
-                <li>Recurring seasonal demand</li>
-                <li>Events create premium engagement and accelerate retention</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Key KPI focus</b><br/>
-                Repeat promo rate • CAC efficiency • Participation depth • Event attach rate • Retention.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 21 -->
-        <section class="slide" data-title="Defensibility">
-          <div class="metaRow">
-            <div class="tag"><b>21</b> • Defensibility</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Hard to replicate once established</h2>
-          <p class="subtitle">
-            Defensibility compounds as the platform becomes the default hub for participation + events.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Community + identity creates switching costs</li>
-                <li>Event layer builds physical-world network effects</li>
-                <li>Promo inventory grows with engagement depth</li>
-                <li>Brand relationships strengthen as outcomes become provable</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Moat flywheel</b><br/>
-                Community → Participation → Promos → Events → Verified outcomes → stronger brands → more community.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 22 -->
-        <section class="slide" data-title="Use of Funds">
-          <div class="metaRow">
-            <div class="tag"><b>22</b> • Use of Funds</div>
-            <div class="counter"></div>
-          </div>
-          <h2>$3M to ship, monetize, and prove repeatability</h2>
-          <p class="subtitle">Capital allocation focuses on execution and revenue validation.</p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Core platform build (community + discovery + participation)</li>
-                <li>Promo inventory framework (items, banners, challenges)</li>
-                <li>Rally/event infrastructure + pilot activations</li>
-                <li>Brand tooling: dashboards, reporting, measurement</li>
-                <li>Trust & safety: moderation systems and consultant support</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="quote">
-                “We need it on paper… build the demo… put the best thoughts together.”
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 23 -->
-        <section class="slide" data-title="Roadmap">
-          <div class="metaRow">
-            <div class="tag"><b>23</b> • Execution Roadmap</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Build → prove → scale</h2>
-          <p class="subtitle">A phased roadmap designed for measurable progress and investor visibility.</p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li><b>Phase 1:</b> MVP platform + initial promo SKUs</li>
-                <li><b>Phase 2:</b> Rally/event pilots + brand measurement</li>
-                <li><b>Phase 3:</b> Geographic clustering + repeat promo engine</li>
-                <li><b>Phase 4:</b> Expand inventory + strategic partnerships</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Milestones investors care about</b><br/>
-                Launch date • promo throughput • repeat rate • event attach rate • retention curves • pipeline velocity.
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 24 -->
-        <section class="slide" data-title="Why Win">
-          <div class="metaRow">
-            <div class="tag"><b>24</b> • Why We Win</div>
-            <div class="counter"></div>
-          </div>
-          <h2>Own the intersection of community + participation + events</h2>
-          <p class="subtitle">
-            Camp View is built to become the default home base for outdoor travelers — and the default participation channel for brands.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Inclusive market positioning (not niche constrained)</li>
-                <li>Participation inventory is non-invasive and measurable</li>
-                <li>Events create premium engagement and real-world trust</li>
-                <li>Aggregated revenue scales with adoption</li>
-              </ul>
-            </div>
-            <div class="card">
-              <div class="quote">
-                “We need a compelling reason for brands to pony up — and participation does that.”
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- 25 -->
-        <section class="slide" data-title="The Ask">
-          <div class="metaRow">
-            <div class="tag"><b>25</b> • The Ask</div>
-            <div class="counter"></div>
-          </div>
-          <h2>$3M to build the category-defining platform</h2>
-          <p class="subtitle">
-            Camp View is raising $3,000,000 to deliver the unified engagement platform the outdoor lifestyle economy lacks —
-            and to validate scalable monetization through aggregated promos and rally/event activations.
-          </p>
-          <div class="grid2">
-            <div class="card">
-              <ul>
-                <li>Ship MVP + participation engine</li>
-                <li>Launch promo SKU inventory ($500–$2,500)</li>
-                <li>Run Camp View rallies/events with brand partners</li>
-                <li>Prove repeatable revenue + retention</li>
-              </ul>
-              <div class="quote">
-                “If we don’t put something together pretty soon, people get tired. We’re looking for a result.”
-              </div>
-            </div>
-            <div class="card">
-              <div class="fine">
-                <b>Optional: add your contact / CTA</b><br/>
-                • Founder: Name / email / phone<br/>
-                • Data room link (if applicable)<br/>
-                • Next meeting ask: diligence + term discussion
-              </div>
-            </div>
-          </div>
-        </section>
-
-      </div>
-    </div>
-
-    <div class="bottombar">
-      <div class="hint">
-        <span class="key">←</span> <span class="key">→</span> Navigate
-        <span class="key">O</span> Overview
-        <span class="key">F</span> Fullscreen
-        <span class="key">Esc</span> Exit
-      </div>
-      <div class="hint">
-        Tip: press <span class="key">O</span> then click any slide to jump.
-      </div>
-    </div>
   </div>
+</div>
 
-  <script>
-    // ---------- Deck navigation ----------
-    const slides = Array.from(document.querySelectorAll('.slide'));
-    const progress = document.getElementById('progress');
-    const counter = document.getElementById('counter');
-    const prevBtn = document.getElementById('prevBtn');
-    const nextBtn = document.getElementById('nextBtn');
-    const overviewBtn = document.getElementById('overviewBtn');
-    const deck = document.getElementById('deck');
+<!-- PRESENTER MODE -->
+<div class="presenter" id="presenter">
+  <div class="panel">
+    <h4>Current Slide</h4>
+    <div id="currentSlide"></div>
+  </div>
+  <div class="panel">
+    <h4>Next Slide</h4>
+    <div id="nextSlide"></div>
+    <h4>Notes</h4>
+    <div class="notes" id="notes"></div>
+  </div>
+</div>
 
-    let idx = 0;
-    let overview = false;
+<script>
+const slides = document.querySelectorAll('.slide');
+const bar = document.getElementById('bar');
+const presenter = document.getElementById('presenter');
+let index = 0;
 
-    function setCounter(){
-      const c = `${idx+1} / ${slides.length}`;
-      // first slide counter is wired; update all visible .counter nodes for simplicity
-      slides.forEach(s => {
-        const node = s.querySelector('.counter');
-        if(node) node.textContent = c;
-      });
-    }
+function show(i) {
+  slides[index].classList.remove('active');
+  index = Math.max(0, Math.min(slides.length - 1, i));
+  slides[index].classList.add('active');
+  bar.style.width = ((index + 1) / slides.length * 100) + '%';
+  updatePresenter();
+}
 
-    function setProgress(){
-      const p = ((idx+1) / slides.length) * 100;
-      progress.style.width = `${p}%`;
-    }
+function updatePresenter() {
+  if (!presenter.classList.contains('active')) return;
+  document.getElementById('currentSlide').innerHTML = slides[index].innerHTML;
+  document.getElementById('nextSlide').innerHTML =
+    slides[index + 1] ? slides[index + 1].innerHTML : '<em>End of deck</em>';
+  document.getElementById('notes').innerText =
+    slides[index].dataset.notes || '—';
+}
 
-    function show(i){
-      idx = Math.max(0, Math.min(slides.length-1, i));
-      slides.forEach((s, j) => s.classList.toggle('active', j === idx));
-      setCounter();
-      setProgress();
-      history.replaceState(null, '', `#${idx+1}`);
-    }
-
-    function next(){ if(!overview) show(idx+1); }
-    function prev(){ if(!overview) show(idx-1); }
-
-    prevBtn.addEventListener('click', prev);
-    nextBtn.addEventListener('click', next);
-
-    // Hash navigation
-    function fromHash(){
-      const h = (location.hash || '').replace('#','');
-      const n = parseInt(h, 10);
-      if(!isNaN(n) && n>=1 && n<=slides.length) show(n-1);
-      else { setCounter(); setProgress(); }
-    }
-    window.addEventListener('hashchange', fromHash);
-    fromHash();
-
-    // Overview mode
-    function toggleOverview(){
-      overview = !overview;
-      if(overview){
-        deck.style.transform = 'scale(.92)';
-        deck.style.transformOrigin = 'top center';
-        slides.forEach((s, j) => {
-          s.classList.add('active'); // show all
-          s.style.position = 'relative';
-          s.style.inset = 'auto';
-          s.style.height = 'auto';
-          s.style.margin = '0 0 16px 0';
-          s.style.opacity = '1';
-          s.style.transform = 'none';
-          s.style.pointerEvents = 'auto';
-        });
-        deck.style.display = 'grid';
-        deck.style.gridTemplateColumns = 'repeat(auto-fit, minmax(320px, 1fr))';
-        deck.style.gap = '16px';
-        deck.style.height = 'auto';
-        document.querySelector('.stage').style.overflow = 'auto';
-        document.querySelector('.stage').style.alignItems = 'flex-start';
-      }else{
-        deck.style.display = '';
-        deck.style.gridTemplateColumns = '';
-        deck.style.gap = '';
-        deck.style.transform = '';
-        slides.forEach((s, j) => {
-          s.style.position = '';
-          s.style.inset = '';
-          s.style.height = '';
-          s.style.margin = '';
-          s.style.opacity = '';
-          s.style.transform = '';
-          s.style.pointerEvents = '';
-          s.classList.toggle('active', j === idx);
-        });
-        document.querySelector('.stage').style.overflow = '';
-        document.querySelector('.stage').style.alignItems = '';
-      }
-    }
-
-    overviewBtn.addEventListener('click', toggleOverview);
-
-    // Click to jump in overview
-    deck.addEventListener('click', (e) => {
-      if(!overview) return;
-      const slideEl = e.target.closest('.slide');
-      if(!slideEl) return;
-      const newIndex = slides.indexOf(slideEl);
-      overview = false;
-      toggleOverview(); // will flip back; because overview already true, toggles off
-      show(newIndex);
-    }, true);
-
-    // Keyboard shortcuts
-    document.addEventListener('keydown', (e) => {
-      if(e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' '){
-        e.preventDefault(); next();
-      }
-      if(e.key === 'ArrowLeft' || e.key === 'PageUp'){
-        e.preventDefault(); prev();
-      }
-      if(e.key.toLowerCase() === 'o'){
-        e.preventDefault(); toggleOverview();
-      }
-      if(e.key.toLowerCase() === 'f'){
-        e.preventDefault();
-        if(!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-        else document.exitFullscreen?.();
-      }
-      if(e.key === 'Escape' && overview){
-        e.preventDefault(); toggleOverview();
-      }
-    });
-
-    // ---------- Subtle particle effect ----------
-    const canvas = document.getElementById('fx');
-    const ctx = canvas.getContext('2d');
-    let w, h, dpr;
-    const particles = [];
-    const PCOUNT = 52;
-
-    function resize(){
-      dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
-      w = canvas.width = Math.floor(innerWidth * dpr);
-      h = canvas.height = Math.floor(innerHeight * dpr);
-      canvas.style.width = innerWidth + 'px';
-      canvas.style.height = innerHeight + 'px';
-      ctx.setTransform(1,0,0,1,0,0);
-      ctx.scale(dpr, dpr);
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    function rand(min,max){ return Math.random()*(max-min)+min; }
-
-    function initParticles(){
-      particles.length = 0;
-      for(let i=0;i<PCOUNT;i++){
-        particles.push({
-          x: rand(0, innerWidth),
-          y: rand(0, innerHeight),
-          r: rand(1.2, 3.2),
-          vx: rand(-0.12, 0.12),
-          vy: rand(-0.10, 0.10),
-          a: rand(0.08, 0.22),
-          hue: Math.random() > 0.5 ? 'rgba(255,176,32,' : 'rgba(106,228,255,'
-        });
-      }
-    }
-    initParticles();
-
-    function draw(){
-      ctx.clearRect(0,0,innerWidth,innerHeight);
-
-      // soft vignette
-      const g = ctx.createRadialGradient(innerWidth*0.5, innerHeight*0.35, 80, innerWidth*0.5, innerHeight*0.35, innerWidth*0.75);
-      g.addColorStop(0, 'rgba(255,255,255,0.04)');
-      g.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0,0,innerWidth,innerHeight);
-
-      for(const p of particles){
-        p.x += p.vx;
-        p.y += p.vy;
-
-        if(p.x < -20) p.x = innerWidth+20;
-        if(p.x > innerWidth+20) p.x = -20;
-        if(p.y < -20) p.y = innerHeight+20;
-        if(p.y > innerHeight+20) p.y = -20;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
-        ctx.fillStyle = `${p.hue}${p.a})`;
-        ctx.fill();
-      }
-
-      // connect nearby
-      for(let i=0;i<particles.length;i++){
-        for(let j=i+1;j<particles.length;j++){
-          const a = particles[i], b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if(dist < 120){
-            ctx.strokeStyle = `rgba(255,255,255,${(1 - dist/120)*0.06})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(draw);
-    }
-    draw();
-  </script>
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') show(index + 1);
+  if (e.key === 'ArrowLeft') show(index - 1);
+  if (e.key.toLowerCase() === 'p') {
+    presenter.classList.toggle('active');
+    updatePresenter();
+  }
+});
+</script>
 </body>
 </html>
